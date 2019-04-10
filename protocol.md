@@ -256,15 +256,16 @@ Many of the types involved in the data encoding, as well as several
 protocol message components, have an associated size (or "count"). Size
 values MUST always be a non-negative integer and encoded as follows:
 
-1.  If the number of elements is less than 255, the size MUST be encoded
+1.  The unsigned 8-bit integer 255 indicates "null", no data.
+2.  If the number of elements is less than 254, the size MUST be encoded
     as a single byte containing an unsigned 8-bit integer indicating the
     number of elements
-2.  If the number of elements is less than 2^31-1, then the size MUST be
-    encoded as an unsigned 8-bit integer with value 255, followed by a
+3.  If the number of elements is less than 2^31-1, then the size MUST be
+    encoded as an unsigned 8-bit integer with value 254, followed by a
     positive signed 32-bit integer indicating the number of elements
-3.  If the number of elements is greater than or equal to 2^31-1, then
-    the size MUST be encoded as an unsigned 8-bit integer with value
-    255, followed by a positive signed 32-bit integer with value 2^31-1,
+4.  Values greater than or equal to 2^31-1 are currently not implemented.
+    If they were, their size MUST be encoded as an unsigned 8-bit integer with value
+    254, followed by a positive signed 32-bit integer with value 2^31-1,
     followed by a positive signed 64-bit integer indicating the number
     of elements. This implies a maximum size of 2^63-1.
 
