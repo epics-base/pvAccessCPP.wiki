@@ -644,69 +644,38 @@ encoded as a byte that consists of 2 nibbles (4-bits). The upper nibble
 The lower nibble (bits 7-5) is type dependent and used for size
 encoding.
 
-Type Encoding.
 
-bit
+<table>
+<caption>Type Encoding.</caption>
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>7-5</td><td>111</td><td>reserved (MUST never be used)</td></tr>
+<tr><td>7-5</td><td>110, 101</td><td>reserved (MUST not be used)</td></tr>
+<tr><td>7-5</td><td>100</td><td>complex</td></tr>
+<tr><td>7-5</td><td>011</td><td>string</td></tr>
+<tr><td>7-5</td><td>010</td><td>floating-point</td></tr>
+<tr><td>7-5</td><td>001</td><td>integer</td></tr>
+<tr><td>7-5</td><td>000</td><td>boolean</td></tr>
 
-</div>
+<tr><td>4-3</td><td>11</td><td>fixed-size array flag</td></tr>
+<tr><td>4-3</td><td>10</td><td>bounded-size array flag</td></tr>
+<tr><td>4-3</td><td>01</td><td>variable-size array flag</td></tr>
+<tr><td>4-3</td><td>00</td><td>scalar flag</td></tr>
 
-Value
+<tr><td>2-0</td><td> </td><td>type (bits 7-5) depended</td></tr>
+</tbody>
+</table>
 
-Description
 
-7-5
 
-111
 
-reserved (MUST never be used)
 
-110
-
-reserved (MUST not be used)
-
-101
-
-100
-
-complex
-
-011
-
-string
-
-010
-
-floating-point
-
-001
-
-integer
-
-000
-
-boolean
-
-3-4
-
-11
-
-fixed-size array flag
-
-10
-
-bounded-size array flag
-
-01
-
-variable-size array flag
-
-00
-
-scalar flag
-
-2-0
-
-type (bits 7-5) depended
 
 Integer Type Size Encoding (type = '0b001').
 
