@@ -1641,6 +1641,12 @@ struct searchRequest {
 
 Search request message members.
 
+Note that the element count for protocol uses the normal size encoding, i.e. unsigned 8-bit integer 1 for one
+supported protocol.
+The element count for the channels array, however, always uses an unsigned 16 bit integer.
+This choice is based on the reference implementations which append channel names to the network buffer and
+update the count. With normal size encoding, an increment to 254 would change the count from requiring 1 byte to 3 bytes, shifting already added channel names.
+
 The response to a search request is defined as messageCommand 0x04, see
 below.
 
