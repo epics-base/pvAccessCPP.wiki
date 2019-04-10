@@ -655,18 +655,18 @@ encoding.
 </tr>
 </thead>
 <tbody>
-<tr><td>7-5</td><td>111</td><td>reserved (MUST never be used)</td></tr>
-<tr><td>7-5</td><td>110, 101</td><td>reserved (MUST not be used)</td></tr>
-<tr><td>7-5</td><td>100</td><td>complex</td></tr>
-<tr><td>7-5</td><td>011</td><td>string</td></tr>
-<tr><td>7-5</td><td>010</td><td>floating-point</td></tr>
-<tr><td>7-5</td><td>001</td><td>integer</td></tr>
-<tr><td>7-5</td><td>000</td><td>boolean</td></tr>
+<tr><td rowspan="7">7-5</td><td>111</td><td>reserved (MUST never be used)</td></tr>
+<tr><td>110, 101</td><td>reserved (MUST not be used)</td></tr>
+<tr><td>100</td><td>complex</td></tr>
+<tr><td>011</td><td>string</td></tr>
+<tr><td>010</td><td>floating-point</td></tr>
+<tr><td>001</td><td>integer</td></tr>
+<tr><td>000</td><td>boolean</td></tr>
 
-<tr><td>4-3</td><td>11</td><td>fixed-size array flag</td></tr>
-<tr><td>4-3</td><td>10</td><td>bounded-size array flag</td></tr>
-<tr><td>4-3</td><td>01</td><td>variable-size array flag</td></tr>
-<tr><td>4-3</td><td>00</td><td>scalar flag</td></tr>
+<tr><td rowspan="4">4-3</td><td>11</td><td>fixed-size array flag</td></tr>
+<tr><td>10</td><td>bounded-size array flag</td></tr>
+<tr><td>01</td><td>variable-size array flag</td></tr>
+<tr><td>00</td><td>scalar flag</td></tr>
 
 <tr><td>2-0</td><td> </td><td>type (bits 7-5) depended</td></tr>
 </tbody>
