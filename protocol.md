@@ -960,7 +960,7 @@ transport SHOUD be reported to be responsive.
 
 <div class="image" style="text-align:center">
 
-![Connection State Diagram](image/pvAccessSpec_ConnectionStates.png)
+![Connection State Diagram](img/pvAccessSpec_ConnectionStates.png)
 
 <div style="font-weight:bold">
 
