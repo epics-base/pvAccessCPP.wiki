@@ -1605,6 +1605,9 @@ Search response message members.
 A client MUST examine the protocol member field to verify it supports
 the given exchange protocol; if not, the search response is ignored.
 
+The count for the number of searchInstanceIDs elements is always sent as an unsigned 16 bit integer,
+not using the default size encoding.
+
 ### Create channel (0x07)
 
 A channel provides a communication path between a client and a server
