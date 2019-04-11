@@ -959,15 +959,10 @@ echo response is received and transport is marked as unresponsive, then
 transport SHOUD be reported to be responsive.
 
 <div class="image" style="text-align:center">
-
 ![Connection State Diagram](img/pvAccessSpec_ConnectionStates.png)
-
 <div style="font-weight:bold">
-
 Connection State Diagram.
-
 </div>
-
 </div>
 
 When connection is terminated all related resources MUST be freed. On
@@ -987,15 +982,10 @@ re-started.
 ## Channel Life-cycle
 
 <div class="image" style="text-align:center">
-
-![Channel State Diagram](image/pvAccessSpec_ChannelStates.png)
-
+![Channel State Diagram](img/pvAccessSpec_ChannelStates.png)
 <div style="font-weight:bold">
-
 Channel State Diagram.
-
 </div>
-
 </div>
 
 When a channel is instantiated by a client application, its state MUST
