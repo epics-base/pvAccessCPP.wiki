@@ -1281,65 +1281,22 @@ table.
 
 pvAccess Header Members.
 
+
+<table>
+<tr><th>bit</th><th>Value</th><th>Description</th></tr>
+<tr><td rowspan="2">0</td><td>0</td><td>Application message</td></tr>
+<tr><td>1</td><td>Control message</td></tr>
+<tr><td>1, 2, 3</td><td>0</td><td>Unused, MUST be 0</td></tr>
+<tr><td rowspan="4">5, 4</td><td>00</td><td>Not segmented message</td></tr>
+<tr><td>01</td><td>First messsage (of set of segmented messages)</td></tr>
+<tr><td>10</td><td>Last message (of set of segmented messages)</td></tr>
+<tr><td>11</td><td>Middle messsage (of set of segmented messages)</td></tr>
+<tr><td rowspan="2">6</td><td>0</td><td>Message sent by client</td></tr>
+<tr><td>1</td><td>Message sent by server</td></tr>
+<tr><td rowspan="2">7</td><td>0</td><td>Little endian byte order</td></tr>
+<tr><td>1</td><td>Big endian byte order</td></tr>
+</table>
 pvAccess Header Flags Description.
-
-bit
-
-Value
-
-Description
-
-0
-
-0
-
-Application message.
-
-1
-
-Control message.
-
-1,2,3
-
-Unused, MUST be 0.
-
-5,4
-
-00
-
-Not segmented message.
-
-01
-
-First messsage (of set of segmented messages).
-
-10
-
-Last message (of set of segmented messages).
-
-11
-
-Middle message (of set of segmented messages).
-
-6
-
-0
-
-Message sent by client.
-
-1
-
-Message sent by server.
-
-7
-
-0
-
-Little endian byte order.
-
-1
-
-Big endian byte order.
 
 Between two segmented messages of the same set there MUST NOT be any
 other application message than the segmented message of the same set.
