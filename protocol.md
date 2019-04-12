@@ -1014,17 +1014,9 @@ used anymore.
 
 ## Channel Request Life-cycle
 
-<div class="image" style="text-align:center">
-
-![Channel Request State Diagram](image/pvAccessSpec_RequestStates.png)
-
-<div style="font-weight:bold">
+![Channel Request State Diagram](img/pvAccessSpec_RequestStates.png)
 
 Channel Request State Diagram.
-
-</div>
-
-</div>
 
 Channel requests (get, put, get-put, RPC, process) have a state. When
 instantiated, they MUST be set to the INIT state. A specific per request
