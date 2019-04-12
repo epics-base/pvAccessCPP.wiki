@@ -1,19 +1,11 @@
-Automated conversion of the latest [HTML Protocol Specification](https://github.com/epics-base/pvDataWWW/blob/ca3848712682132d67b63c7be0fc63e5b0256f6c/mainPage/pvAccess_Protocol_Specification.html) to GitHub flavored Markdown, needs hand-editing to fix some tables (and probably lots of other details too).
-
 # pvAccess Protocol Specification
 
-## EPICS v4 Working Group, Fourth (in progress) Public Working Draft, 16-October-2015
+## EPICS v4 Working Group
 
-  - This
-    version:  
-    [pvAccess\_Protocol\_Specification\_20151016.html](http://epics-pvdata.sourceforge.net/pvAccess_Protocol_Specification_20151016.html)
-  - Latest
-    version:  
-    [pvAccess\_Protocol\_Specification.html](http://epics-pvdata.sourceforge.net/pvAccess_Protocol_Specification.html)
-  - Previous
-    version:  
-    [pvAccess\_Protocol\_Specification\_20140407.html](http://epics-pvdata.sourceforge.net/pvAccess_Protocol_Specification_20140407.html)
-    (3<sup>rd</sup> Public Working Draft)
+This document was converted from the
+[Public Working Draft, 16-October-2015](https://github.com/epics-base/pvDataWWW/blob/ca3848712682132d67b63c7be0fc63e5b0256f6c/mainPage/pvAccess_Protocol_Specification.html) 
+and continues to be updated.
+
   - Editors:  
     Matej Sekoranja, Cosylab
     Marty Kraimer, BNL
@@ -115,8 +107,8 @@ although not normative, may be important. Such non-normative text is in
     1.  [Flow Control Example](#flowControlExample)
 7.  [Channel Discovery](#channelDiscovery)
 8.  [Communication Example](#communicationExample)
-9.  [Protocol Messages](#protocolMessages)
-    1.  [Message header](#protocolMessages:messageHeader)
+9.  [Protocol Messages](#protocol-messages)
+    1.  [Message header](#message-header)
 10. [Application Messages](#protocolMessages:applicationMessages)
     1.  [Beacon (0x00)](#protocolMessages:applicationMessages:beacon)
     2.  [Connection validation
