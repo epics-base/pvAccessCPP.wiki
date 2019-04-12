@@ -1141,77 +1141,26 @@ of the algorithm should to be verified and added to this specification.
 The following table illustrates messages sent between a client and a
 server where the client issues a get request on a channel.
 
-Communication Example.
 
-Server
-
-Client
-
-\<----
-
-searchRequest (UDP broadcast/multicast)
-
-searchResponse (UDP unicast)
-
-\----\>
-
-TCP/IP connection established
-
-setByteOrderControlMessage
-
-\----\>
-
-connectionValidationRequest
-
-\----\>
-
-\<----
-
-connectionValidationResponse
-
-\<----
-
-createChannelRequest
-
-createChannelResponse
-
-\----\>
-
-\<----
-
-channelGetRequestInit
-
-channelGetResponseInit
-
-\----\>
-
-\<----
-
-channelGetRequest
-
-channelGetResponse
-
-\----\>
-
-\<----
-
-. . .
-
-. . .
-
-\----\>
-
-\<----
-
-destroyRequest
-
-\<----
-
-channelDestroyRequest
-
-channelDestroyResponse
-
-\----\>
+|    Server                    |                            | Client                                  |
+| ---------------------------- | -------------------------- | --------------------------------------- |
+|                              | \<----                     | searchRequest (UDP broadcast/multicast) |
+| searchResponse (UDP unicast) | \----\>                    |                                         |
+|                              | TCP connection established |                                         |
+| setByteOrderControlMessage   | \----\>                    |                                         |
+| connectionValidationRequest  | \----\>                    |                                         |
+|                              | \<----                     | connectionValidationResponse            |
+|                              | \<----                     | createChannelRequest                    |
+| createChannelResponse        | \----\>                    |                                         |
+|                              | \<----                     | channelGetRequestInit                   |
+| channelGetResponseInit       | \----\>                    |                                         |
+|                              | \<----                     | channelGetRequest                       |
+| channelGetResponse           | \----\>                    |                                         | 
+|                              | \<----                     | ...                                     |
+| ...                          | \----\>                    |                                         |
+|                              | \<----                     | destroyRequest                          |
+|                              | \<----                     | channelDestroyRequest                   |
+| channelDestroyResponse       | \----\>                    |                                         |
 
 ## Protocol Messages
 
