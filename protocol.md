@@ -21,19 +21,15 @@ and continues to be updated.
 
 ## Abstract
 
-This document defines the EPICS Version 4 communication protocol called
+This document defines the EPICS communication protocol called
 "pvAccess". pvAccess is a high-performance network communication
 protocol for signal monitoring and scientific data services
-interconnect. It is designed to support the structured data types of the
-EPICS Version 4 "shared memory" data exchange system called pvData, for
-optimized interoperability of control system endpoints. It is a
-successor of EPICS Channel Access.
+interconnect. It also encompasses a structured data encoding
+referred to as "pvData".
 
 The connection setup requirements and individual message constructs of
 pvAccess are described. It is intended that sufficient detail is given
-for a reader to create an interoperable pvAccess implementation. The
-protocol and a reference implementation are being created by the EPICS
-Version 4 Working Group.
+for a reader to create an interoperable pvAccess implementation.
 
 EPICS is a computer platform for building the control systems of large
 scientific instruments. For more information about EPICS, please refer
@@ -41,15 +37,6 @@ to the home page of the [Experimental Physics and Industrial Control
 System.](http://www.aps.anl.gov/epics/)
 
 ## Status of this Document
-
-This is the 16 October 2015 version of the pvAccess Protocol
-Specification. This version constitutes the first publication of the
-Third Public Working Draft. The Third Public Working Draft includes in
-particular support for unsigned integer, unions, and material and
-revisions from the Invited Experts above. The Public Working Drafts are
-intended for the EPICS community to review and comment. Resulting
-comments will drive subsequent revisions of the specification and the
-EPICS Version 4 Working Group's reference implementation.
 
 Missing aspects of this specification are described in the [last
 section](#missing) at the end of this document. It is expected that the
@@ -166,49 +153,25 @@ although not normative, may be important. Such non-normative text is in
 ## Overview
 
 pvAccess is a high-performance network communication protocol. It is
-primarily designed for efficient signal monitoring and the data
+designed for efficient signal monitoring and the data
 requirements of a service oriented architecture.
 
 pvAccess is a successor of [EPICS](http://www.aps.anl.gov/epics/)
-Channel Access [bib:caref](#bib:caref). It is the standard protocol of
-[EPICS Version 4](http://epics-pvdata.sourceforge.net/) (V4) when both
-endpoints of a channel are EPICS V4 agents. pvAccess can also connect
-EPICS V3 IOC Channel Access data to EPICS V4 user agents, using the
-EPICS V4 [pvaSrv](https://github.com/epics-base/pvaSrv) module.
+Channel Access [bib:caref](#bib:caref).
 
 TCP/IP is used for data transmission. UDP/IP is normally used for
 discovery, although discovery over TCP/IP is also allowed. The discovery
 mechanism allows the use of other implementations (e.g. UDP/IP for data
-transmission). The protocol itself supports IPv6, i.e. all addresses are
-IPv6 encoded.
+transmission).
 
-Port numbers 5075 (tcp connection port, accepted by IANA) and 5076 (udp
-broadcast port) are used by default. These default connection ports
-SHOULD be used if free, otherwise a dynamically allocated port SHOULD be
-used as a fallback. pvAccess implementations SHOULD allow alternative
-default connection ports to be configured.
+Port number 5076 is used for UDP traffic by default.
+Port number 5075 is preferred for TCP connections, but a random port can be used.
 
 To support multiple local sockets at port 5076 to able all to receive
 unicast messages over the UDP a multicast group on local network
 interface at address 224.0.0.128, port 5076, is used. Any UDP message
 flagged as unicast received at port 5076 MUST be forwarded to the
 multicast group with unicast flag cleared.
-
-pvAccess was designed to support pvData
-[bib:pvdatarefcpp](#bib:pvdatarefcpp),
-[bib:pvdatarefjava](#bib:pvdatarefjava). pvData is the control data
-interface of EPICS V4 endpoints, such as user agent software and EPICS
-V4 IOCs. Together with pvAccess, they support essentially a
-client-server shared memory system optimized for efficiency (optimal
-zero-copy etc) and control (PV locking, alarms etc). The protocol aims
-to send the minimum number of bits necessary to inform peers of changes
-in endpoint data values subject to performance considerations. That is,
-it combines CPU and wire data size considerations to optimize overall
-control network throughput. pvAccess supports segmented messages and
-thus allows the sending of large amounts of data using optimal buffer
-sizing. The maximum message size is not limited with respect to the send
-or receive buffer sizes. *In practice, this means there is no need for a
-pvAccess equivalent of Channel Access' EPICS\_CA\_MAX\_ARRAY\_BYTES.*
 
 The pvAccess protocol definition consists of three major parts:
 
@@ -222,13 +185,7 @@ The pvAccess protocol definition consists of three major parts:
 
 ## Data Encoding
 
-The goals of pvAccess data encoding are simplicity and efficiency. In
-keeping with these goals, the encoding does not align primitive types on
-word boundaries and therefore eliminates the wasted space and additional
-complexity that alignment requires. pvAccess data encoding simply
-produces a stream of contiguous bytes; in general message data does not
-contain padding bytes and an implementation MUST NOT try to align data
-on word boundaries.
+Encoding does not align primitive types on word boundaries.
 
 For connection-oriented communication (TCP/IP), the server MUST notify
 the client what byte order to use. Each message contains an endianness
@@ -237,10 +194,8 @@ requiring it to be unmarshaled (so that the intermediates can forward
 requests by simply copying blocks of binary data) and in order not to
 require a specific byte order for connection-less protocols (UDP/IP).
 
-For clarity, this document separates user data (consisting of basic
-types, string, arrays, structures) from meta data, which exists only at
-the protocol level (Status, BitSet). Meta data can be of user data type,
-but not the other way around.
+Deviation: Current peers ignore the header bit for messages received over TCP.
+The `SET_ENDIANESS` control message is used instead.
 
 ### Sizes
 
@@ -260,14 +215,6 @@ values MUST always be a non-negative integer and encoded as follows:
     254, followed by a positive signed 32-bit integer with value 2^31-1,
     followed by a positive signed 64-bit integer indicating the number
     of elements. This implies a maximum size of 2^63-1.
-
-Using this encoding to indicate size is significantly cheaper than
-always using a 32-bit (or even 64-bit) integer to store the size. This
-is especially true when marshalling sequences of short strings; counts
-of up to 254 require only a single byte instead of four. This comes at
-the expense of counts greater than 254, which require five bytes instead
-of four. However, for sequences or strings of length greater than 254,
-the extra byte is insignificant.
 
 ### User Data
 
@@ -336,15 +283,6 @@ Implementations that internally use a zero byte or a zero character to
 indicate end-of-string SHOULD NOT include a terminating zero byte in the
 pvAccess string encoding. 'null' strings are not supported.
 
-On the wire, pvAccess MUST transmit all strings as Unicode strings in
-UTF-8. Non-C++ bindings of the implementations SHOULD use strings in
-their language-native Unicode representation and convert automatically
-to and from UTF-8 for transmission, so applications can transparently
-use characters from non-English alphabets. However, for C++, how strings
-are represented inside a process depends on the platform as well as the
-mapping that is chosen for a particular string. The default mapping to
-use is std::string.
-
 #### Bounded Strings
 
 Same as strings, just that size MUST be less than or equal to the
@@ -408,10 +346,12 @@ big-endian byte order, *valueUnion* selector with value 1 is selected):
 
 BitSet is a data type that represents a finite sequence of bits.
 
-BitSet is encoded as a byte array. Bits are serialized in groups of
-eight in ascending order (LSB to MSB). Serialization is size optimized
-to send only the least possible number of bytes that encode all the bits
-in the set.
+BitSet is encoded as sequence of ulong and ubyte.
+Zero or more ulong, and between zero and seven trailing ubytes.
+Bits are serialized in groups of eight in ascending order (LSB to MSB).
+Serialization SHOULD be optimized to avoid sending trailing zeros.
+
+TODO: needs LE encoding examples.
 
 Examples of BitSet serialization:
 
