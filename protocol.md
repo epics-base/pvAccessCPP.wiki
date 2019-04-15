@@ -194,11 +194,8 @@ requiring it to be unmarshaled (so that the intermediates can forward
 requests by simply copying blocks of binary data) and in order not to
 require a specific byte order for connection-less protocols (UDP/IP).
 
-Deviation: Current peers ignore the header bit for messages received over TCP.
-The `SET_ENDIANESS` control message is used instead.
-
-Deviation: Current c++ peers (at least) store header fields as an attribute of Transport (both UDP and TCP).
-The asynchronous handling of send() will lead to races if a peer mixes messages with different endianness or version.
+Deviation: Current peers ignore the header endian bit for messages received over TCP.
+The `SET_ENDIANESS` control message is used instead.  Similarly w/ protocol version.
 
 ### Sizes
 
