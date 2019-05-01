@@ -1473,6 +1473,7 @@ hosted "process variable."
 Each channel instance MUST be bound only to one connection.
 
     struct createChannelRequest {
+        short count;
         struct {
             int clientChannelID;
             string channelName;
@@ -1482,8 +1483,6 @@ Each channel instance MUST be bound only to one connection.
     struct createChannelResponse {
         int clientChannelID;
         int serverChannelID;
-        Status status;
-        [if status.type == OK | WARNING] short accessRights;
     };
 
 |          Member | Description                                                                        |
@@ -1492,6 +1491,14 @@ Each channel instance MUST be bound only to one connection.
 |     channelName | Name of the channel to be created, non-empty and maximum length of 500 characters. |
 
 Create channel request message members.
+
+
+The `createChannelRequest.channels` array starts with a `short` count,
+not using the normal size encoding.
+Current PVA server implementations only support requests for creating
+a single channel, i.e. the `count` must be 1.
+
+
 
 |          Member | Description                                     |
 | --------------: | ----------------------------------------------- |
