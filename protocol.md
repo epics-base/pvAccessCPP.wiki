@@ -576,7 +576,6 @@ encoded as a byte that consists of 2 nibbles (4-bits). The upper nibble
 The lower nibble (bits 7-5) is type dependent and used for size
 encoding.
 
-
 <table>
 <caption>Type Encoding.</caption>
 <thead>
@@ -605,45 +604,26 @@ encoding.
 </table>
 
 
+<table>
+<caption>Integer Type Size Encoding (type = '0b001').</caption>
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>Value</th>
+<th>Type Name</th>
+</tr>
+</thead>
+<tbody>
+<tr><td rowspan="2">2</td><td>1</td><td>unsigned flag</td></tr>
+<tr><td>0</td><td>signed flag</td></tr>
 
+<tr><td rowspan="4">1-0</td><td>11</td><td>long</td></tr>
+<tr><td>10</td><td>int</td></tr>
+<tr><td>01</td><td>short</td></tr>
+<tr><td>00</td><td>byte</td></tr>
 
-
-
-Integer Type Size Encoding (type = '0b001').
-
-bit
-
-Value
-
-Type Name
-
-2
-
-1
-
-unsigned flag
-
-0
-
-signed flag
-
-1-0
-
-11
-
-long
-
-10
-
-int
-
-01
-
-short
-
-00
-
-byte
+</tbody>
+</table>
 
 Floating-Point Size Encoding (type = '0b010').
 
