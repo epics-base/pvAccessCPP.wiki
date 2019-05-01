@@ -1483,6 +1483,8 @@ Each channel instance MUST be bound only to one connection.
     struct createChannelResponse {
         int clientChannelID;
         int serverChannelID;
+        Status status;		
+        [if status.type == OK | WARNING] short accessRights;
     };
 
 |          Member | Description                                                                        |
