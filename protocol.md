@@ -571,10 +571,11 @@ negotiated when each connection is established.
 </table>
 
 Each instance of a Field introspection description (FieldDesc) MUST be
-encoded as a byte that consists of 2 nibbles (4-bits). The upper nibble
-(Most Significant Bits, MSBs) is used for the type selector and flags.
-The lower nibble (bits 7-5) is type dependent and used for size
-encoding.
+encoded as a byte. The upper 3 bits (Most Significant Bits, MSBs) are
+used for the type selector, e.g. 'integer'.
+The middle 2 bits distinguish between arrays and scalars.
+The remaining 3 lower bits are type dependent and used for size
+encoding, e.g. to select a 'short' or 'long' integer.
 
 <table>
 <caption>Type Encoding.</caption>
