@@ -3,7 +3,8 @@
 ## EPICS v4 Working Group
 
 This document was converted from the
-[Public Working Draft, 16-October-2015](https://github.com/epics-base/pvDataWWW/blob/ca3848712682132d67b63c7be0fc63e5b0256f6c/mainPage/pvAccess_Protocol_Specification.html) 
+[Public Working Draft, 16-October-2015](https://github.com/epics-base/pvDataWWW/blob/ca3848712682132d67b63c7be0fc63e5b0256f6c/mainPage/pvAccess_Protocol_Specification.html),
+http://epics-pvdata.sourceforge.net/pvAccess_Protocol_Specification.html
 and continues to be updated.
 
   - Editors:  
@@ -602,7 +603,6 @@ encoding.
 </tbody>
 </table>
 
-
 <table>
 <caption>Integer Type Size Encoding (type = '0b001').</caption>
 <thead>
@@ -615,100 +615,52 @@ encoding.
 <tbody>
 <tr><td rowspan="2">2</td><td>1</td><td>unsigned flag</td></tr>
 <tr><td>0</td><td>signed flag</td></tr>
-
 <tr><td rowspan="4">1-0</td><td>11</td><td>long</td></tr>
 <tr><td>10</td><td>int</td></tr>
 <tr><td>01</td><td>short</td></tr>
 <tr><td>00</td><td>byte</td></tr>
-
 </tbody>
 </table>
 
-Floating-Point Size Encoding (type = '0b010').
+<table>
+<caption>Floating-Point Size Encoding (type = '0b010').</caption>
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>Value</th>
+<th>Type Name</th>
+<th>IEEE 754-2008 Name</th>
+</tr>
+</thead>
+<tbody>
+<tr><td rowspan="6">2-0</td><td>111, 110, 101</td><td>reserved</td><td></td></tr>
+<tr><td>100</td><td>reserved</td><td>binary128 (Quadruple)</td></tr>
+<tr><td>011</td><td>double</td><td>binary64 (Double)</td></tr>
+<tr><td>010</td><td>float</td><td>binary32 (Single)</td></tr>
+<tr><td>001</td><td>reserved</td><td>binary16 (Half)</td></tr>
+<tr><td>000</td><td>reserved</td><td></td></tr>
+</tbody>
+</table>
 
-bit
+<table>
+<caption>Complex Type Encoding (type = '0b100').</caption>
+<thead>
+<tr class="header">
+<th>Bit</th>
+<th>Value</th>
+<th>Type Name</th>
+</tr>
+</thead>
+<tbody>
+<tr><td rowspan="5">2-0</td><td>111, 110, 101, 100</td><td>reserved</td></tr>
+<tr><td>011</td><td>bounded string</td></tr>
+<tr><td>010</td><td>variant union</td></tr>
+<tr><td>001</td><td>union</td></tr>
+<tr><td>000</td><td>structure</td></tr>
+</tbody>
+</table>
 
-Value
-
-Type Name
-
-IEEE 754-2008 Name
-
-2-0
-
-111
-
-reserved
-
-110
-
-101
-
-100
-
-reserved
-
-binary128 (Quadruple)
-
-011
-
-double
-
-binary64 (Double)
-
-010
-
-float
-
-binary32 (Single)
-
-001
-
-reserved
-
-binary16 (Half)
-
-000
-
-reserved
-
-Complex Type Encoding (type = '0b100').
-
-bit
-
-Value
-
-Type Name
-
-2-0
-
-111
-
-reserved
-
-110
-
-101
-
-100
-
-011
-
-bounded string
-
-010
-
-variant union
-
-001
-
-union
-
-000
-
-structure
-
-For all other types, bits 2-0 MUST be '0b0000'.
+For all other types, bits 2-0 MUST be '0b000'.
 
 Structure, union, and bounded string (and all their arrays) REQUIRE more
 description. A structure REQUIRES its identification string and a named
@@ -716,57 +668,29 @@ array of Fields - size followed by one or more (field name, FieldDesc)
 pairs. Arrays of structures/unions REQUIRE an introspection data of a
 structure/union defining an array element type.
 
-FieldDesc Encoding.
+<table>
+<caption>FieldDesc Encoding.</caption>
+<thead>
+<tr class="header">
+<th>FieldDesc Encoding</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>0bxxx00xxx</td><td>Scalar</td></tr>
+<tr><td>0bxxx01xxx</td><td>Variable-size array of scalars</td></tr>
+<tr><td>0bxxx10xxx + bound (encoded as size)</td><td>Bounded-size array of scalars</td></tr>
+<tr><td>0bxxx11xxx + fixed size (encoded as size)</td><td>Fixed-size array of scalars</td></tr>
+<tr><td>0b10000000 + identification string + (field name, FieldDesc)[]</td><td>Structure</td></tr>
+<tr><td>0b10001000 + structure FieldDesc</td><td>Array of structures.</td></tr>
+<tr><td>0b10000001 + identification string + (field name, FieldDesc)[]</td><td>Union</td></tr>
+<tr><td>0b10001001 + union FieldDesc</td><td>Array of unions</td></tr>
+<tr><td>0b10000010</td><td>Variant union</td></tr>
+<tr><td>0b10001010</td><td>Array of variant unions</td></tr>
+<tr><td>0b10000110 + bound (encoded as size)</td><td>Bounded string</td></tr>
+</tbody>
+</table>
 
-FieldDesc Encoding
-
-Description
-
-<span>0bxxx00xxx</span>
-
-Scalar.
-
-<span>0bxxx01xxx</span>
-
-Variable-size array of scalars.
-
-<span>0bxxx10xxx</span> + bound (encoded as size)
-
-Bounded-size array of scalars.
-
-<span>0bxxx11xxx</span> + fixed size (encoded as size)
-
-Fixed-size array of scalars.
-
-<span>0b10000000</span> + identification string + (field name,
-FieldDesc)\[\]
-
-Structure.
-
-<span>0b10001000</span> + structure FieldDesc
-
-Array of structures.
-
-<span>0b10000001</span> + identification string + (field name,
-FieldDesc)\[\]
-
-Union.
-
-<span>0b10001001</span> + union FieldDesc
-
-Array of unions.
-
-<span>0b10000010</span>
-
-Variant union.
-
-<span>0b10001010</span>
-
-Array of variant unions.
-
-<span>0b10000110</span> + bound (encoded as size)
-
-Bounded string.
 
 ##### Example \#1
 
