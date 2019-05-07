@@ -112,11 +112,11 @@ although not normative, may be important. Such non-normative text is in
     8.  [Channel get
         (0x0A)](#channel-get-0x0a)
     9.  [Channel put
-        (0x0B)](#protocolMessages:applicationMessages:channelPut)
+        (0x0B)](#channel-put-0x0b)
     10. [Channel put-get
-        (0x0C)](#protocolMessages:applicationMessages:channelPutGet)
+        (0x0C)](#channel-put-get-0x0c)
     11. [Channel monitor
-        (0x0D)](#protocolMessages:applicationMessages:channelMonitor)
+        (0x0D)](#channel-monitor-0x0d)
     12. [Channel array
         (0x0E)](#protocolMessages:applicationMessages:channelArray)
     13. [Destroy request
@@ -1906,6 +1906,18 @@ The response for monitor requests above has the following form:
 |   overrunBitSet | BitSet indicating overrun fields.                                |
 
 Channel monitor response.
+
+The changedBitSet lists all elements of the channel data that has changed,
+i.e. the following pvStructureData contains only the serialization for those
+changed elements.
+Note that the changedBitSet may address the same element more than once.
+For example, a bitset {0, 1, 2} indicates that the complete structure has changed
+(bit 0), and additionally indicates a change in elements 1 and 2, which might be
+the first two elements of that structure.
+The pvStructureData will only contain the complete structure data once,
+it will not repeat data for elements 1 and 2, since they are already contained
+in the serialized data addressed by bit 0.
+
 
 ### Channel array (0x0E)
 
