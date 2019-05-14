@@ -77,6 +77,7 @@ although not normative, may be important. Such non-normative text is in
           - [Strings](#strings)
           - [Bounded Strings](#bounded-strings)
           - [Structures](#structures)
+          - [Arrays of Structures](#variable-size-structure-arrays)
           - [Unions](#unions)
           - [Variant Unions](#variant-unions)
           - [Encoding Example](#encoding-example)
@@ -293,6 +294,24 @@ string's bound.
 Structures MUST be encoded by appending the data of all comprising
 fields in the order in which the fields have been defined. A structure
 can contain a structure and an union (see below) for its field.
+
+#### Variable-size Structure Arrays
+
+An array of structures is encoded as a size representing the number
+of elements in the array. For each array element, the encoding then
+consists of a boolean that indicates if the array element is present or null.
+A byte 0x00 indicates that the array element is null.
+A byte 0x01 indicates that the array is present, followed by the structure data,
+i.e. the encoding for each field of the structure.
+
+Example array of structures, three elements, middle element null,
+where each structure contains two short numbers:
+
+    [ { 0x1111, 0x2222 }, null, { 0x3333, 0x4444 } ]
+
+would be encoded as
+
+    03 01 11 11 22 22 00 01 33 33 44 44
 
 #### Unions
 
