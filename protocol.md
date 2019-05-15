@@ -119,13 +119,13 @@ although not normative, may be important. Such non-normative text is in
     11. [Channel monitor
         (0x0D)](#channel-monitor-0x0d)
     12. [Channel array
-        (0x0E)](#protocolMessages:applicationMessages:channelArray)
+        (0x0E)](#channel-array-0x0e)
     13. [Destroy request
-        (0xF)](#protocolMessages:applicationMessages:destroyRequest)
+        (0xF)](#destroy-request-0xf)
     14. [Channel process
-        (0x10)](#protocolMessages:applicationMessages:channelProcess)
+        (0x10)](#channel-process-0x10)
     15. [Get channel type introspection data
-        (0x11)](#protocolMessages:applicationMessages:channelGetField)
+        (0x11)](#get-channel-type-introspection-data-0x11)
     16. [Message (0x12)](#protocolMessages:applicationMessages:message)
     17. [Channel RPC
         (0x14)](#protocolMessages:applicationMessages:channelRPC)
