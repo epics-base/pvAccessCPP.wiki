@@ -1309,6 +1309,9 @@ Echo request message members.
 
 Echo response message members.
 
+Note that current server implementations ignore the payload
+and always send an empty reply. 
+
 ### Search request (0x03)
 
 A channel "search request" message SHOULD be sent over UDP/IP, however
