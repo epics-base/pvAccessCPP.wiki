@@ -64,6 +64,16 @@ document. The functional consequences of the specification so described,
 although not normative, may be important. Such non-normative text is in
 *italics*.
 
+## Protocol Versions
+
+### Version 2
+
+ * 'Echo' command supports payload
+
+### Version 1
+ * Original version
+
+
 ## Table of Contents
 
 <div class="toc">
@@ -1309,8 +1319,8 @@ Echo request message members.
 
 Echo response message members.
 
-Note that current server implementations ignore the payload
-and always send an empty reply. 
+Version 1 servers do not support the payload and will always send an empty reply.
+Version 2 servers return the payload.
 
 ### Search request (0x03)
 
