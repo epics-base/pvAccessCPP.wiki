@@ -1469,18 +1469,33 @@ that was previously created (with a create channel message).
         int serverChannelID;
     };
 
+NOTE: As of May 2019, C++ and Java implementations of PVA server expect and return { SID, CID },
+not { CID, SID }. The C++ client on the other hand expects { CID, SID }.
+Proposal is to keep the current server implementation, i.e. 
+
+    struct destroyChannelRequest {
+        int serverChannelID;
+        int clientChannelID;
+    };
+    
+    struct destroyChannelResponse {
+        int serverChannelID;
+        int clientChannelID;
+    };
+
+
 |          Member | Description                                              |
 | --------------: | -------------------------------------------------------- |
-| clientChannelID | Client generated channel ID, same as in create request.  |
 | serverChannelID | Server generated channel ID, same as in create response. |
+| clientChannelID | Client generated channel ID, same as in create request.  |
 
 Destroy channel
 request.
 
 |          Member | Description                                              |
 | --------------: | -------------------------------------------------------- |
-| clientChannelID | Client generated channel ID, same as in create request.  |
 | serverChannelID | Server generated channel ID, same as in create response. |
+| clientChannelID | Client generated channel ID, same as in create request.  |
 |          status | Completion status.                                       |
 
 Destroy channel response.
