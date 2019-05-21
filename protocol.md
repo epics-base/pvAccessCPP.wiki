@@ -1496,7 +1496,6 @@ request.
 | --------------: | -------------------------------------------------------- |
 | serverChannelID | Server generated channel ID, same as in create response. |
 | clientChannelID | Client generated channel ID, same as in create request.  |
-|          status | Completion status.                                       |
 
 Destroy channel response.
 
