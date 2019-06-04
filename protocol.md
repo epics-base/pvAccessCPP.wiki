@@ -1554,7 +1554,7 @@ actual get request(s).
     struct channelGetRequest {
         int serverChannelID;
         int requestID;
-        byte subcommand = 0x40 for GET; additional 0x10 mask for DESTROY;
+        byte subcommand = 0x00 or 0x40 for GET; additional 0x10 mask for DESTROY;
     };
     
     struct channelGetResponse {
@@ -1569,7 +1569,7 @@ actual get request(s).
 | --------------: | ---------------------------------------------------------------- |
 | serverChannelID | Server generated channel ID, same as in create channel response. |
 |       requestID | Request ID, same as in init message.                             |
-|      subcommand | 0x40 for GET, additional 0x10 mask for DESTROY.                  |
+|      subcommand | 0x00 for GET, additional 0x10 mask for DESTROY.                  |
 
 Channel get request.
 
@@ -1582,6 +1582,10 @@ Channel get request.
 | pvStructureData | Data structure.                         |
 
 Channel get response.
+
+Most implementations send a 0x00 subcommand to GET data,
+but based on the original protocol documentation 0x40
+is also in use.
 
 NOTE: if the DESTROY mask is applied, the server MUST destroy the
 request after the get response and the client MUST do the same after it
