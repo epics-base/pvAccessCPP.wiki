@@ -66,13 +66,25 @@ although not normative, may be important. Such non-normative text is in
 
 ## Protocol Versions
 
+This section describes protocol variations based on negotiated version.
+The remote peer should be assumed to be Version 1 until the first message is received and decoded.
+After this point, the negotiated version is the lesser of the local and peer versions.
+
+As a special exception, a TCP peer must be disconnected if it does not send a valid message within '$EPICS_PVA_CONN_TMO' seconds.
+
 ### Version 2
 
- * 'Echo' command supports payload
+ * v2 server's 'Echo' reply must include the request payload.
+ * v2 peers must close TCP connections when no data has been received in '$EPICS_PVA_CONN_TMO' seconds (default 30 sec.).
+ * v2 clients must send 'Echo' more often than '$EPICS_PVA_CONN_TMO' seconds.  The recommended interval is half of '$EPICS_PVA_CONN_TMO' (default 15 sec.).
 
 ### Version 1
- * Original version
+ * v1 servers reply to 'Echo' with empty payload.
+ * v1 clients never send 'Echo'.
+ * v1 peers never timeout inactive TCP connections.
 
+### Version 0
+ * Obsolete version code used by early clients/servers.  Messages are not compatible with >=v1.
 
 ## Table of Contents
 
