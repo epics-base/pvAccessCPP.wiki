@@ -1238,7 +1238,6 @@ messages are defined as follows:
         Status status;
     };
     
-    
     // TODO new message code 0x05
     struct authNZRequest {
         FieldDesc dataIF;
@@ -1259,19 +1258,30 @@ messages are defined as follows:
         } changes[];
     };
     
-    
     struct connectionValidationResponse {
         int clientReceiveBufferSize;
         short clientIntrospectionRegistryMaxSize;
         short connectionQos;
         string authNZ;                          // selected authNZ plugin;
+        // Optional, content depends on authNZ
+        FieldDesc dataIF;  
+        PVField data;
     };
+
+
+In the connectionValidationRequest, the server lists the support authentication methods.
+Currently supported are "anonymous" and "ca".
+In the connectionValidationResponse, the client selects one of these.
+For "anonymous", no further detail is required.
+For "ca", a structure with string elements "user" and "host" needs to follow.
+
 
 |                             Member | Description                                                                |
 | ---------------------------------: | -------------------------------------------------------------------------- |
 |            serverReceiveBufferSize | Server receive buffer size in bytes.                                       |
 |      serverReceiveSocketBufferSize | Server socket buffer size in bytes.                                        |
 | serverIntrospectionRegistryMaxSize | Maximum number of introspection registry entries server is able to handle. |
+|                             authNZ | List of supported authentication modes                                     |
 
 Connection Validation Request Message
 Members.
