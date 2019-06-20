@@ -153,6 +153,8 @@ As a special exception, a TCP peer must be disconnected if it does not send a va
         (0x14)](#protocolMessages:applicationMessages:channelRPC)
     18. [Cancel request
         (0x15)](#protocolMessages:applicationMessages:cancelRequest)
+    19. [Origin Tag
+        (0x16)](#origin-tag-0x16)
 11. [Control Messages](#controlMessages)
     1.  [Mark Total Byte Sent
         (0x00)](#protocolMessages:controlMessages:mark)
@@ -2368,6 +2370,29 @@ instance with requestID.
 |       requestID | Request ID, same as in request init message.                     |
 
 Cancel request.
+
+
+
+### Origin tag (0x16)
+
+Unicast search request will only be received by the last socket that listens
+to the UDP port. If a client or a server receives a search request marked with
+the unicast bit set in the search flags, it must therefore forward it to the
+local multicast address to allow other servers on the same host to see them.
+
+When forwarding the search request, the forwarded request needs to contain the
+address of the original sender, since the 'source' seen by the receiver would
+be the forwarder and not the original sender.
+For what it's worth, the forwarder can prefix the forwarded search request
+with its own address in an origin-tag message.
+The UDP packet will thus contain two messages: The origin tag and the forwarded search request
+
+    // Indicate who forwarded the search request
+    struct originTag {
+        byte[16] forwarderAddress;
+    };
+
+TODO: Why? Receiver can see who forwarded the message via the message 'source'.
 
 ## Control Messages
 
