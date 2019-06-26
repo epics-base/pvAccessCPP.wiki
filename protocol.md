@@ -150,7 +150,7 @@ As a special exception, a TCP peer must be disconnected if it does not send a va
         (0x11)](#get-channel-type-introspection-data-0x11)
     16. [Message (0x12)](#protocolMessages:applicationMessages:message)
     17. [Channel RPC
-        (0x14)](#protocolMessages:applicationMessages:channelRPC)
+        (0x14)](#channel-rpc-0x14)
     18. [Cancel request
         (0x15)](#protocolMessages:applicationMessages:cancelRequest)
     19. [Origin Tag
