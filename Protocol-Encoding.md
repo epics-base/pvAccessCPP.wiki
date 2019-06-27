@@ -2,6 +2,8 @@
 
 [Back to main](protocol)
 
+## Data Encoding
+
 1.  [Sizes](#sizes)
 2.  [User Data](#user-data)
     - [Basic Types](#basic-types)
@@ -22,7 +24,6 @@
         - [Example \#2](#example-2)
 
 
-## Data Encoding
 
 Encoding does not align primitive types on word boundaries.
 
