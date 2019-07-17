@@ -35,7 +35,7 @@ for a reader to create an interoperable pvAccess implementation.
 EPICS is a computer platform for building the control systems of large
 scientific instruments. For more information about EPICS, please refer
 to the home page of the [Experimental Physics and Industrial Control
-System.](http://www.aps.anl.gov/epics/)
+System.](http://epics-controls.org)
 
 ## Status of this Document
 
@@ -146,7 +146,7 @@ pvAccess is a high-performance network communication protocol. It is
 designed for efficient signal monitoring and the data
 requirements of a service oriented architecture.
 
-pvAccess is a successor of [EPICS](http://www.aps.anl.gov/epics/)
+pvAccess is a successor of [EPICS](http://epics-controls.org)
 Channel Access [bib:caref](#bib:caref).
 
 TCP/IP is used for data transmission. UDP/IP is normally used for
