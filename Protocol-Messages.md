@@ -715,7 +715,9 @@ application.
         int requestID;
         byte subcommand;
         Status status;
-        [if status.type == OK | WARNING] PVField pvPutStructureData;
+        [if status.type == OK | WARNING]
+            BitSet returnedDataBitSet;
+            PVField pvStructureData;
     };
 
 |          Member | Description                                                      |
@@ -731,7 +733,8 @@ Channel get put request.
 |          requestID | Request ID, same as in request message. |
 |         subcommand | Same as in request message.             |
 |             status | Completion status.                      |
-| pvPutStructureData | Remote put data structure.              |
+| returnedDataBitSet | Which fields are provided in data.      |
+| pvStructureData    | The returned data.                      |
 
 Channel get put response.
 
