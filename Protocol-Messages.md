@@ -1293,6 +1293,12 @@ flagged "sent as unicast" should be forwarded.
 
 3. Other packets must be ignored.
 
+A forwarderAddress is considered to match a server's socket bind address if
+a socket bound to either address could have received the original packet.
+This is an OS dependent process.  A suggested start point is to consider
+a match if either forwarderAddress or socket bind address is "0.0.0.0"
+(INADDR_ANY).  Identical forwarderAddress and bind address also match.
+
     // Indicate who forwarded the search request
     struct originTag {
         byte[16] forwarderAddress;
