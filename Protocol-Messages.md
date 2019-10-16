@@ -1266,26 +1266,37 @@ Cancel request.
 
 
 
-### Origin tag (0x16)
+### Origin Tag (0x16)
 
-Unicast search request will only be received by the last socket that listens
-to the UDP port. If a client or a server receives a search request marked with
-the unicast bit set in the search flags, it must therefore forward it to the
-local multicast address to allow other servers on the same host to see them.
+When a client or server receives a packet containing a Search message with
+flagged "sent as unicast" it may resend this as a multicast to "224.0.0.128"
+through the loopback interface ("127.0.0.1").  A forwarded packet must
+change Search messages flagged "sent as unicast" to "send as broadcast",
+and prefix the packet with an Origin Tag message containing the address to which
+the receiving socket was bound.  This may be "0.0.0.0", an interface
+address, or a local broadcast address depending on the host OS.
 
-When forwarding the search request, the forwarded request needs to contain the
-address of the original sender, since the 'source' seen by the receiver would
-be the forwarder and not the original sender.
-For what it's worth, the forwarder can prefix the forwarded search request
-with its own address in an origin-tag message.
-The UDP packet will thus contain two messages: The origin tag and the forwarded search request
+A server which wishes to receive forwarded unicast Search messages should
+listen for "224.0.0.128" through the loopback interface.  aka. join group
+"224.0.0.128" on interface "127.0.0.1".  Received packets should be handled
+in one of three ways.
+
+1. A packet which is prefixed with an Origin Tag message containing a
+forwarderAddress which matches one or more of a server's socket bind addresses
+shall be processed as if it was received through each matching socket.
+At exception to this is that a forwarded message must never be re-forwarded,
+even if containing Search messages flagged as "sent as unicast".
+
+2. If the host OS (like Windows) does not support receiving only multicast messages,
+then any packet not prefixed with an Origin Tag, and containing a Search message
+flagged "sent as unicast" should be forwarded.
+
+3. Other packets must be ignored.
 
     // Indicate who forwarded the search request
     struct originTag {
         byte[16] forwarderAddress;
     };
-
-TODO: Why? Receiver can see who forwarded the message via the message 'source'.
 
 ## Control Messages
 
