@@ -152,8 +152,8 @@ TODO: describe 'record._options.ackAny' option.
     struct channelMonitorResponse {
         int requestID;
         byte subcommand;
-        Status status;
         if subcommmand&0x08 { // Init
+            Status status;
             if status.type == OK | WARNING {
                 FieldDesc pvStructureIF;
             }
