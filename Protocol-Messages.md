@@ -13,32 +13,36 @@
         (0x03)](#search-request-0x03)
     5.  [Search response
         (0x04)](#search-response-0x04)
-    6.  [Create channel
+    6.  AuthZ (0x05) TODO
+    7.  ACL Chnge (0x06) TODO
+    8.  [Create channel
         (0x07)](#create-channel-0x07)
-    7.  [Destroy channel
+    9.  [Destroy channel
         (0x08)](#destroy-channel-0x08)
-    8.  [Channel get
+    10.  Connection validated (0x09) TODO
+    11.  [Channel get
         (0x0A)](#channel-get-0x0a)
-    9.  [Channel put
+    12.  [Channel put
         (0x0B)](#channel-put-0x0b)
-    10. [Channel put-get
+    13. [Channel put-get
         (0x0C)](#channel-put-get-0x0c)
-    11. [Channel monitor
+    14. [Channel monitor
         (0x0D)](Protocol-Operation-Monitor)
-    12. [Channel array
+    15. [Channel array
         (0x0E)](#channel-array-0x0e)
-    13. [Destroy request
+    16. [Destroy request
         (0xF)](#destroy-request-0xf)
-    14. [Channel process
+    17. [Channel process
         (0x10)](#channel-process-0x10)
-    15. [Get channel type introspection data
+    18. [Get channel type introspection data
         (0x11)](#get-channel-type-introspection-data-0x11)
-    16. [Message (0x12)](#protocolMessages:applicationMessages:message)
-    17. [Channel RPC
+    19. [Message (0x12)](#protocolMessages:applicationMessages:message)
+    20. Multiple Data (0x13) TODO
+    21. [Channel RPC
         (0x14)](#channel-rpc-0x14)
-    18. [Cancel request
+    22. [Cancel request
         (0x15)](#protocolMessages:applicationMessages:cancelRequest)
-    19. [Origin Tag
+    23. [Origin Tag
         (0x16)](#origin-tag-0x16)
 3. [Control Messages](#controlMessages)
     1.  [Mark Total Byte Sent
