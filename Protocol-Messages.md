@@ -19,7 +19,7 @@
         (0x07)](#create-channel-0x07)
     9.  [Destroy channel
         (0x08)](#destroy-channel-0x08)
-    10.  Connection validated (0x09) TODO
+    10.  [Connection validated (0x09)](#connection-validated-0x09)
     11.  [Channel get
         (0x0A)](#channel-get-0x0a)
     12.  [Channel put
@@ -219,42 +219,36 @@ Beacons SHOULD not be used to report connection-valid status.
 
 ### Connection validation (0x01)
 
-A "connection validation" message MUST be the first application message
+The Connection Validation message has two different formats depending on
+`Flags[Direction]`.
+
+A Connection Validation Request message MUST be the first application message
 sent from the server to a client when a TCP/IP connection is
-established. The message indicates that the server is ready to receive
-requests. The client MUST NOT send any messages on the connection until
+established (after a Set byte order Control message).
+The client MUST NOT send any messages on the connection until
 it has received a connection validation message from the server.
-
-The purpose of the connection validation message is two-fold:
-
-  - It informs the client of the connection and protocol details.
-  - It prevents the client from writing a request message to its local
-    transport buffers until after the server has acknowledged that it
-    can actually process the request. This avoids a race condition
-    caused by the server's TCP/IP stack accepting connections in its
-    backlog while the server is in the process of shutting down. If the
-    client were to send a request in this situation, the request would
-    be lost but the client could not safely reissue the request because
-    that might violate at-most-once semantics.
-
-The connection validation message guarantees that a server is not in the
-middle of shutting down when the server's TCP/IP stack accepts an
-incoming connection, and so avoids the race condition.
 
 The connection validation request and connection validation response
 messages are defined as follows:
 
+    // Server to Client
     struct connectionValidationRequest {
         int serverReceiveBufferSize;
         short serverIntrospectionRegistryMaxSize;
         string[] authNZ;                        // list of supported authNZ;
     };
-    
-    // TODO new message code (from server) 0x09
-    struct connectionValidated {
-        Status status;
+
+    // Client to Server
+    struct connectionValidationResponse {
+        int clientReceiveBufferSize;
+        short clientIntrospectionRegistryMaxSize;
+        short connectionQos;
+        string authNZ;                          // selected authNZ plugin;
+        // Optional, content depends on authNZ
+        FieldDesc dataIF;  
+        PVField data;
     };
-    
+
     // TODO new message code 0x05
     struct authNZRequest {
         FieldDesc dataIF;
@@ -273,16 +267,6 @@ messages are defined as follows:
             int requestID;  // invalid ID is 0 (means for channel)
             BitSet[] rights;   // get has only one bit-set (readRights), put-get has 2 (read and write), channel has one (allowed/dissallowed request)
         } changes[];
-    };
-    
-    struct connectionValidationResponse {
-        int clientReceiveBufferSize;
-        short clientIntrospectionRegistryMaxSize;
-        short connectionQos;
-        string authNZ;                          // selected authNZ plugin;
-        // Optional, content depends on authNZ
-        FieldDesc dataIF;  
-        PVField data;
     };
 
 
@@ -546,7 +530,16 @@ NOTE: A server MUST send this message to a client to notify the client
 about server-side initiated channel destruction. Subsequently, a client
 MUST mark such channels as disconnected. If the client's interest in the
 process variable continues, it MUST start sending search request
-messages for the channel.  
+messages for the channel.
+
+### Connection validated (0x09)
+
+Sent from Client to Server to indicate the completion of an Authentication handshake.
+
+    struct connectionValidated {
+        Status status;
+    };
+    
 
 ### Channel get (0x0A)
 
