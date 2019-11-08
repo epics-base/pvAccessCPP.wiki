@@ -147,7 +147,7 @@ Most application messages below relate to the management of process
 variable channels. A process variable, or PV, is a dynamical quantity
 and its associated local processing semantics, as understood by process
 control systems. pvAccess has been designed to specifically integrate
-with process control systems, particularly EPICS V4, to provide an
+with process control systems to provide an
 efficient interconnect for systems involved in the exchange of PV
 related information. Agent systems connect to a process control computer
 (via pvAccess) hosting PVs, by opening a "Channel" to each PV of
@@ -313,8 +313,8 @@ clients should attempt to minimize latency if they have the capacity to
 do so. If the Throughput priority bit is set, this indicates a client
 similarly should attempt to maximize throughput. How this is achieved is
 implementation defined. The Compression bit enables compression for the
-connection <span class="ed priv">Which compression? From which support
-layer</span>. A matter for a future version of the specification should
+connection _(Which compression? From which support layer?)_. 
+A matter for a future version of the specification should
 be whether a streaming mode algorithm should be specified.
 
 ### Echo (0x02)
