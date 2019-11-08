@@ -483,29 +483,17 @@ A "destroy channel" message is sent to a server to destroy a channel
 that was previously created (with a create channel message).
 
     struct destroyChannelRequest {
-        int clientChannelID;
-        int serverChannelID;
-    };
-    
-    struct destroyChannelResponse {
-        int clientChannelID;
-        int serverChannelID;
-    };
-
-NOTE: As of May 2019, C++ and Java implementations of PVA server expect and return { SID, CID },
-not { CID, SID }. The C++ client on the other hand expects { CID, SID }.
-Proposal is to keep the current server implementation, i.e. 
-
-    struct destroyChannelRequest {
         int serverChannelID;
         int clientChannelID;
     };
     
     struct destroyChannelResponse {
-        int serverChannelID;
         int clientChannelID;
+        int serverChannelID;
+        // Note that order of IDs is reversed!
     };
 
+Note that the pvAccessCPP client erroneously expects the IDs in reverse order.
 
 |          Member | Description                                              |
 | --------------: | -------------------------------------------------------- |
