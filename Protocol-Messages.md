@@ -493,8 +493,6 @@ that was previously created (with a create channel message).
         // Note that order of IDs is reversed!
     };
 
-Note that the pvAccessCPP client erroneously expects the IDs in reverse order.
-
 |          Member | Description                                              |
 | --------------: | -------------------------------------------------------- |
 | serverChannelID | Server generated channel ID, same as in create response. |
