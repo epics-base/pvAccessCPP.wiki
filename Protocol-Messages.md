@@ -488,9 +488,8 @@ that was previously created (with a create channel message).
     };
     
     struct destroyChannelResponse {
-        int clientChannelID;
         int serverChannelID;
-        // Note that order of IDs is reversed!
+        int clientChannelID;
     };
 
 |          Member | Description                                              |
