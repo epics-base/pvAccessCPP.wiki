@@ -36,12 +36,12 @@
         (0x10)](#channel-process-0x10)
     18. [Get channel type introspection data
         (0x11)](#get-channel-type-introspection-data-0x11)
-    19. [Message (0x12)](#protocolMessages:applicationMessages:message)
+    19. [Message (0x12)](#message-0x12)
     20. Multiple Data (0x13) TODO
     21. [Channel RPC
         (0x14)](#channel-rpc-0x14)
     22. [Cancel request
-        (0x15)](#protocolMessages:applicationMessages:cancelRequest)
+        (0x15)](#cancel-request-0x15)
     23. [Origin Tag
         (0x16)](#origin-tag-0x16)
 3. [Control Messages](#controlMessages)
