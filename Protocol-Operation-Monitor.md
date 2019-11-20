@@ -2,7 +2,7 @@
 
 [Back to main](protocol)
 
-## Channel monitor (0x0D)
+## CMD_MONITOR (0x0D)
 
 The "channel monitor" set of messages are used by client agents to
 indicate that they wish to be asynchronously informed of changes in the
