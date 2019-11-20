@@ -5,45 +5,29 @@
 1.  [Protocol Messages](#protocol-messages)
     1.  [Message header](#message-header)
 2. [Application Messages](#application-messages)
-    1.  [Beacon (0x00)](#beacon-0x00)
-    2.  [Connection validation
-        (0x01)](#connection-validation-0x01)
-    3.  [Echo (0x02)](#echo-0x02)
-    4.  [Search request
-        (0x03)](#search-request-0x03)
-    5.  [Search response
-        (0x04)](#search-response-0x04)
-    6.  AuthZ (0x05) TODO
-    7.  ACL Chnge (0x06) TODO
-    8.  [Create channel
-        (0x07)](#create-channel-0x07)
-    9.  [Destroy channel
-        (0x08)](#destroy-channel-0x08)
-    10.  [Connection validated (0x09)](#connection-validated-0x09)
-    11.  [Channel get
-        (0x0A)](#channel-get-0x0a)
-    12.  [Channel put
-        (0x0B)](#channel-put-0x0b)
-    13. [Channel put-get
-        (0x0C)](#channel-put-get-0x0c)
-    14. [Channel monitor
-        (0x0D)](Protocol-Operation-Monitor)
-    15. [Channel array
-        (0x0E)](#channel-array-0x0e)
-    16. [Destroy request
-        (0xF)](#destroy-request-0xf)
-    17. [Channel process
-        (0x10)](#channel-process-0x10)
-    18. [Get channel type introspection data
-        (0x11)](#get-channel-type-introspection-data-0x11)
-    19. [Message (0x12)](#message-0x12)
-    20. Multiple Data (0x13) TODO
-    21. [Channel RPC
-        (0x14)](#channel-rpc-0x14)
-    22. [Cancel request
-        (0x15)](#cancel-request-0x15)
-    23. [Origin Tag
-        (0x16)](#origin-tag-0x16)
+    1.  [CMD_BEACON (0x00)](#cmd_beacon-0x00)
+    2.  [CMD_CONNECTION_VALIDATION (0x01)](#cmd_connection_validation-0x01)
+    3.  [CMD_ECHO (0x02)](#cmd_echo-0x02)
+    4.  [CMD_SEARCH (0x03)](#cmd_search-0x03)
+    5.  [CMD_SEARCH_RESPONSE (0x04)](#cmd_search_response-0x04)
+    6.  [CMD_AUTHNZ (0x05)](#cmd_authnz-0x05)
+    7.  [CMD_ACL_CHANGE (0x06)](#cmd_acl_change-0x06)
+    8.  [CMD_CREATE_CHANNEL (0x07)](#cmd_create_channel-0x07)
+    9.  [CMD_DESTROY_CHANNEL (0x08)](#cmd_destroy_channel-0x08)
+    10.  [CMD_CONNECTION_VALIDATED (0x09)](#cmd_connection_validated-0x09)
+    11.  [CMD_GET (0x0A)](#cmd_get-0x0a)
+    12.  [CMD_PUT (0x0B)](#cmd_put-0x0b)
+    13. [CMD_PUT_GET (0x0C)](#cmd_put_get-0x0c)
+    14. [CMD_MONITOR (0x0D)](../Protocol-Operation-Monitor)
+    15. [CMD_ARRAY (0x0E)](#cmd_array-0x0e)
+    16. [CMD_DESTROY_REQUEST (0xF)](#cmd_destroy_request-0x0f)
+    17. [CMD_PROCESS (0x10)](#cmd_process-0x10)
+    18. [CMD_GET_FIELD (0x11)](#cmd_get_field-0x11)
+    19. [CMD_MESSAGE (0x12)](#cmd_message-0x12)
+    20. [CMD_MULTIPLE_DATA (0x13)](#cmd_multiple_data-0x13)
+    21. [CMD_RPC (0x14)](#cmd_rpc-0x14)
+    22. [CMD_CANCEL_REQUEST (0x15)](#cmd_cancel_request-0x15)
+    23. [CMD_ORIGIN_TAG (0x16)](#cmd_origin_tag-0x16)
 3. [Control Messages](#controlMessages)
     1.  [Mark Total Byte Sent
         (0x00)](#protocolMessages:controlMessages:mark)
@@ -63,9 +47,8 @@ The pvAccess protocol uses two protocol message types:
   - Control messages. These include flow control and have no payload
   - Application messages. These are the requests and their responses.
 
-Each message consists of a message header and, optionally a message
-payload that immediately follows the header. Messages MUST BE aligned on
-a 64-bit boundary.
+Each message consists of a message header and for Application messages, a message payload immediately following the header.
+Messages MUST BE aligned on a 64-bit boundary (TODO really?).
 
 Every implementation of the protocol which purports to support this
 specification version of the protocol, MUST also support all prior
@@ -159,10 +142,12 @@ transport unless explicitly specified. TCP/IP is the transport in the
 reference implementation. A response message MUST be sent over the same
 transport as that on which the request was received.
 
-### Beacon (0x00)
+### CMD_BEACON (0x00)
 
-Servers MUST broadcast or multicast beacons over UDP. Beacons are be
-used to announce new servers and server restarts.
+Servers MUST broadcast or multicast beacons over UDP.
+Beacons are be used to announce the appearance and continued presense of servers.
+Clients may use Beacons to detect when new servers appear,
+and may use this information to more quickly retry unanswered CMD_SEARCH messages.
 
     struct beaconMessage {
         byte[12] guid;
@@ -190,7 +175,7 @@ used to announce new servers and server restarts.
 
 Beacon Message Members.
 
-When a pvAccess server is started it MUST start emitting beacons.
+When a pvAccess server is started it MUST begin emitting beacons.
 Clients MUST monitor all beacons. A beacon received from an as yet
 unknown serverAddress:serverPort MUST be interpreted as indicating that
 a new server has come online. A beacon with the same
@@ -217,7 +202,7 @@ beacon per minute) to report serverStatus.
 
 Beacons SHOULD not be used to report connection-valid status.
 
-### Connection validation (0x01)
+### CMD_CONNECTION_VALIDATION (0x01)
 
 The Connection Validation message has two different formats depending on
 `Flags[Direction]`.
@@ -247,26 +232,6 @@ messages are defined as follows:
         // Optional, content depends on authNZ
         FieldDesc dataIF;  
         PVField data;
-    };
-
-    // TODO new message code 0x05
-    struct authNZRequest {
-        FieldDesc dataIF;
-        [if dataIF != NULL_TYPE_CODE] PVField data;
-    };
-    
-    struct authNZResponse {
-        FieldDesc dataIF;
-        [if dataIF != NULL_TYPE_CODE] PVField data;
-    };
-    
-    // TODO new message code (from server) 0x06
-    struct aclChange {
-        int clientChannelID;
-        struct {
-            int requestID;  // invalid ID is 0 (means for channel)
-            BitSet[] rights;   // get has only one bit-set (readRights), put-get has 2 (read and write), channel has one (allowed/dissallowed request)
-        } changes[];
     };
 
 
@@ -317,7 +282,7 @@ connection _(Which compression? From which support layer?)_.
 A matter for a future version of the specification should
 be whether a streaming mode algorithm should be specified.
 
-### Echo (0x02)
+### CMD_ECHO (0x02)
 
 An Echo diagnostic message is usually sent to check if TCP/IP connection
 is still valid.
@@ -345,7 +310,7 @@ Echo response message members.
 Version 1 servers do not support the payload and will always send an empty reply.
 Version 2 servers return the payload.
 
-### Search request (0x03)
+### CMD_SEARCH (0x03)
 
 A channel "search request" message SHOULD be sent over UDP/IP, however
 UDP congestion control SHOULD be implemented in this case. A server MUST
@@ -392,10 +357,10 @@ update the count. With normal size encoding, an increment to 254 would change th
 The response to a search request is defined as messageCommand 0x04, see
 below.
 
-### Search response (0x04)
+### CMD_SEARCH_RESPONSE (0x04)
 
-A "search response" message MUST be sent as the response to a search
-request (0x03) message.
+A search response message MUST be sent as the response to a specific
+search request (0x03) message.
 
     struct searchResponse {
         byte[12] guid;          
@@ -424,7 +389,33 @@ the given exchange protocol; if not, the search response is ignored.
 The count for the number of searchInstanceIDs elements is always sent as an unsigned 16 bit integer,
 not using the default size encoding.
 
-### Create channel (0x07)
+### CMD_AUTHNZ (0x05)
+
+    struct authNZRequest {
+        FieldDesc dataIF;
+        [if dataIF != NULL_TYPE_CODE] PVField data;
+    };
+    
+    struct authNZResponse {
+        FieldDesc dataIF;
+        [if dataIF != NULL_TYPE_CODE] PVField data;
+    };
+
+### CMD_ACL_CHANGE (0x06)
+
+
+This is a placeholder message code not used by existing peers.
+    
+    // TODO new message code (from server) 0x06
+    struct aclChange {
+        int clientChannelID;
+        struct {
+            int requestID;  // invalid ID is 0 (means for channel)
+            BitSet[] rights;   // get has only one bit-set (readRights), put-get has 2 (read and write), channel has one (allowed/dissallowed request)
+        } changes[];
+    };
+
+### CMD_CREATE_CHANNEL (0x07)
 
 A channel provides a communication path between a client and a server
 hosted "process variable."
@@ -477,7 +468,7 @@ requests on the channel. Agents SHOULD NOT make any assumptions about
 how given IDs are generated. IDs MUST be unique within a connection and
 MAY be recycled after a channel is disconnected.
 
-### Destroy channel (0x08)
+### CMD_DESTROY_CHANNEL (0x08)
 
 A "destroy channel" message is sent to a server to destroy a channel
 that was previously created (with a create channel message).
@@ -497,8 +488,7 @@ that was previously created (with a create channel message).
 | serverChannelID | Server generated channel ID, same as in create response. |
 | clientChannelID | Client generated channel ID, same as in create request.  |
 
-Destroy channel
-request.
+Destroy channel request.
 
 |          Member | Description                                              |
 | --------------: | -------------------------------------------------------- |
@@ -517,7 +507,7 @@ MUST mark such channels as disconnected. If the client's interest in the
 process variable continues, it MUST start sending search request
 messages for the channel.
 
-### Connection validated (0x09)
+### CMD_CONNECTION_VALIDATED (0x09)
 
 Sent from Client to Server to indicate the completion of an Authentication handshake.
 
@@ -526,7 +516,7 @@ Sent from Client to Server to indicate the completion of an Authentication hands
     };
     
 
-### Channel get (0x0A)
+### CMD_GET (0x0A)
 
 A "channel get" set of messages are used to retrieve (get) data from the
 channel.
@@ -608,7 +598,7 @@ NOTE: if the DESTROY mask is applied, the server MUST destroy the
 request after the get response and the client MUST do the same after it
 receives the response.
 
-### Channel put (0x0B)
+### CMD_PUT (0x0B)
 
 A "channel put" set of messages are used to set (put) data to the
 channel.
@@ -720,7 +710,7 @@ Channel get put request.
 
 Channel get put response.
 
-### Channel put-get (0x0C)
+### CMD_PUT_GET (0x0C)
 
 A "channel put-get" set of messages are used to set (put) data to the
 channel and then immediately retrieve data from the channel. Channels
@@ -868,7 +858,7 @@ Channel get get request.
 
 Channel get get response.
 
-### Channel array (0x0E)
+### CMD_ARRAY (0x0E)
 
 A "channel array" set of messages are used to handle remote array
 values. Requests allow a client agent to: retrieve (get) and set (put)
@@ -1010,7 +1000,7 @@ Channel array set length request.
 
 Channel array set length response.
 
-### Destroy request (0xF)
+### CMD_DESTROY_REQUEST (0x0F)
 
 A "destroy request" messages is used destroy any request instance, i.e.
 an instance with requestID.
@@ -1028,7 +1018,7 @@ an instance with requestID.
 
 Destroy request.
 
-### Channel process (0x10)
+### CMD_PROCESS (0x10)
 
 A "channel process" set of messages are used to indicate to the server
 that the computation actions associated with a channel should be
@@ -1098,11 +1088,10 @@ Channel proces request.
 
 Channel process response.
 
-### Get channel type introspection data (0x11)
+### CMD_GET_FIELD (0x11)
 
-A "get channel type introspection data" message is used to retrieve a
-channel's type introspection data, i.e. a description of all the
-channel's fields and their data types.
+Thus message is used to retrieve a channel's type introspection data,
+i.e. a description of all the channel's fields and their data types.
 
     struct channelGetFieldRequest {
         int serverChannelID;
@@ -1132,7 +1121,7 @@ Get channel introspection data request.
 
 Get channel introspection data response.
 
-### Message (0x12)
+### CMD_MESSAGE (0x12)
 
 A "message" message is used by a server to provide to a client human
 readable text regarding the status of a specific request. This message
@@ -1152,7 +1141,11 @@ MUST NOT be used to report request completion status.
 
 Message response.
 
-### Channel RPC (0x14)
+### CMD_MULTIPLE_DATA (0x13)
+
+This message code never used, and considered deprecated.
+
+### CMD_RPC (0x14)
 
 The "channel RPC" set of messages are used to provide remote procedure
 call (RPC) support over pvAccess.
@@ -1228,7 +1221,7 @@ Channel RPC request.
 
 Channel RPC response.
 
-### Cancel request (0x15)
+### CMD_CANCEL_REQUEST (0x15)
 
 A "cancel request" messages is used cancel any pending request, i.e. an
 instance with requestID.
@@ -1248,7 +1241,7 @@ Cancel request.
 
 
 
-### Origin Tag (0x16)
+### CMD_ORIGIN_TAG (0x16)
 
 When a client or server receives a packet containing a Search message with
 flagged "sent as unicast" it may resend this as a multicast to "224.0.0.128"
@@ -1299,11 +1292,15 @@ The payload size field contains control message specific values.
 
 ### Mark Total Byte Sent (0x00)
 
+Note that this message type has so far not been used.
+
 The payload size field holds the value of the total bytes sent. The
 client SHOULD respond with an acknowledgment control message (0x01) as
 soon as possible.
 
 ### Acknowledge Total Bytes Received (0x01)
+
+Note that this message type has so far not been used.
 
 The payload size field holds the acknowledge value of total bytes
 received. This must match the previously received marked value as
