@@ -39,30 +39,11 @@ System.](http://epics-controls.org)
 
 ## Status of this Document
 
-Missing aspects of this specification are described in the [last
-section](#missing) at the end of this document. It is expected that the
-next draft will address these remaining items as a Last Call draft, and
-be followed by publication of the specification.
-
-The present implementation of pvAccess largely reflects the
-specification as written here. Another document will soon be written to
-track the status of the reference implementation with respect to the
-specification, showing what has yet to be implemented.
-
 The terms MUST, MUST NOT, SHOULD, SHOULD NOT, REQUIRED, and MAY when
 highlighted (through style sheets, and in uppercase in the source) are
 used in accordance with [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt)
 \[[RFC2119](refs.html#ref-RFC2119)\]. The term NOT REQUIRED (not defined
 in RFC 2119) indicates exemption.
-
-In general the text in this document is intended to be
-"[normative](http://epics-pvdata.sourceforge.net/charter.html#glossary)",
-which is to say it constitutes a formal specification of protocol
-itself. As such that text is concise, algorithmic, and describes the
-protocol systematically. Such text is in the default font of the
-document. The functional consequences of the specification so described,
-although not normative, may be important. Such non-normative text is in
-*italics*.
 
 ## Protocol Versions
 
@@ -70,13 +51,13 @@ This section describes protocol variations based on negotiated version.
 The remote peer should be assumed to be Version 1 until the first message is received and decoded.
 After this point, the negotiated version is the lesser of the local and peer versions.
 
-As a special exception, a TCP peer must be disconnected if it does not send a valid message within '$EPICS_PVA_CONN_TMO' seconds.
+As a special exception, a TCP peer must be disconnected if it does not send a valid message within ``$EPICS_PVA_CONN_TMO`` seconds.
 
 ### Version 2
 
  * v2 server's 'Echo' reply must include the request payload.
- * v2 peers must close TCP connections when no data has been received in '$EPICS_PVA_CONN_TMO' seconds (default 30 sec.).
- * v2 clients must send 'Echo' more often than '$EPICS_PVA_CONN_TMO' seconds.  The recommended interval is half of '$EPICS_PVA_CONN_TMO' (default 15 sec.).
+ * v2 peers must close TCP connections when no data has been received in ``$EPICS_PVA_CONN_TMO`` seconds (default 30 sec.).
+ * v2 clients must send 'Echo' more often than ``$EPICS_PVA_CONN_TMO`` seconds.  The recommended interval is half of ``$EPICS_PVA_CONN_TMO`` (default 15 sec.).
 
 ### Version 1
  * v1 servers reply to 'Echo' with empty payload.
@@ -101,36 +82,7 @@ As a special exception, a TCP peer must be disconnected if it does not send a va
 9.  [Protocol Messages](Protocol-Messages#protocol-messages)
     1.  [Message header](Protocol-Messages#message-header)
 10. [Application Messages](Protocol-Messages#application-messages)
-    1.  [Beacon (0x00)](Protocol-Messages#beacon-0x00)
-    2.  [Connection validation (0x01)](Protocol-Messages#connection-validation-0x01)
-    3.  [Echo (0x02)](#echo-0x02)
-    4.  [Search request (0x03)](Protocol-Messages#search-request-0x03)
-    5.  [Search response (0x04)](Protocol-Messages#search-response-0x04)
-    6.  [Create channel (0x07)](Protocol-Messages#create-channel-0x07)
-    7.  [Destroy channel (0x08)](Protocol-Messages#destroy-channel-0x08)
-    8.  [Channel get (0x0A)](Protocol-Messages#channel-get-0x0a)
-    9.  [Channel put (0x0B)](Protocol-Messages#channel-put-0x0b)
-    10. [Channel put-get (0x0C)](Protocol-Messages#channel-put-get-0x0c)
-    11. [Channel monitor (0x0D)](Protocol-Operation-Monitor)
-    12. [Channel array (0x0E)](Protocol-Messages#channel-array-0x0e)
-    13. [Destroy request (0xF)](Protocol-Messages#destroy-request-0xf)
-    14. [Channel process (0x10)](Protocol-Messages#channel-process-0x10)
-    15. [Get channel type introspection data (0x11)](Protocol-Messages#get-channel-type-introspection-data-0x11)
-    16. [Message (0x12)](#protocolMessages:applicationMessages:message)
-    17. [Channel RPC (0x14)](Protocol-Messages#channel-rpc-0x14)
-    18. [Cancel request (0x15)](Protocol-Messages#protocolMessages:applicationMessages:cancelRequest)
-    19. [Origin Tag (0x16)](Protocol-Messages#origin-tag-0x16)
 11. [Control Messages](Protocol-Messages#controlMessages)
-    1.  [Mark Total Byte Sent
-        (0x00)](Protocol-Messages#protocolMessages:controlMessages:mark)
-    2.  [Acknowledge Total Bytes Received
-        (0x01)](Protocol-Messages#protocolMessages:controlMessages:ackMark)
-    3.  [Set byte order
-        (0x02)](Protocol-Messages#protocolMessages:controlMessages:endianess)
-    4.  [Echo request
-        (0x03)](Protocol-Messages#protocolMessages:controlMessages:echoRequest)
-    5.  [Echo response
-        (0x04)](Protocol-Messages#protocolMessages:controlMessages:echoResponse)
 12. [Future Protocol Changes/Updates](#futureProtocolChanges)
 13. [Missing Aspects](#missing)
 
