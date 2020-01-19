@@ -142,7 +142,6 @@ TODO: describe 'record._options.ackAny' option.
                 // last request (requestID released)
             }
         }
-        if [subcommand & 0x80 == 0x80] int queueSize;
     };
 ```
 
