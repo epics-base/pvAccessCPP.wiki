@@ -158,6 +158,7 @@ TODO: describe 'record._options.ackAny' option.
             }
         } else {
             if subcommand&0x10 {
+                Status status;
                 if ! payloadBuffer.empty() {
                     BitSet changedBitSet;
                     PVField pvStructureData;
