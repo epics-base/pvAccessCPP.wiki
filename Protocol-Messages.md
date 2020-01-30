@@ -18,7 +18,7 @@
     11.  [CMD_GET (0x0A)](#cmd_get-0x0a)
     12.  [CMD_PUT (0x0B)](#cmd_put-0x0b)
     13. [CMD_PUT_GET (0x0C)](#cmd_put_get-0x0c)
-    14. [CMD_MONITOR (0x0D)](../Protocol-Operation-Monitor)
+    14. [CMD_MONITOR (0x0D)](Protocol-Operation-Monitor)
     15. [CMD_ARRAY (0x0E)](#cmd_array-0x0e)
     16. [CMD_DESTROY_REQUEST (0xF)](#cmd_destroy_request-0x0f)
     17. [CMD_PROCESS (0x10)](#cmd_process-0x10)
