@@ -470,8 +470,12 @@ MAY be recycled after a channel is disconnected.
 
 ### CMD_DESTROY_CHANNEL (0x08)
 
-A "destroy channel" message is sent to a server to destroy a channel
+A "destroy channel" message is sent by a client to a server to destroy a channel
 that was previously created (with a create channel message).
+
+A server may also send this message to the client when the channel is no longer
+available. Examples include a PVA gateway that sends this message from its server
+side when it lost a channel on its client side. 
 
     struct destroyChannelRequest {
         int serverChannelID;
