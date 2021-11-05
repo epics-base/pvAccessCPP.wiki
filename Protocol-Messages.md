@@ -316,8 +316,7 @@ A channel "search request" message SHOULD be sent over UDP/IP, however
 UDP congestion control SHOULD be implemented in this case. A server MUST
 accept this message also over TCP/IP.
 
-``` 
-        
+```         
 struct searchRequest {
     int searchSequenceID;
     byte flags; // 0-bit for replyRequired, 7-th bit for "sent as unicast" (1)/"sent as broadcast/multicast" (0)
@@ -357,6 +356,15 @@ update the count. With normal size encoding, an increment to 254 would change th
 The response to a search request is defined as messageCommand 0x04, see
 below.
 
+As mentioned, servers always accept CMD_SEARCH via TCP.
+The environment variable EPICS_PVA_NAME_SERVERS configures a client to use
+a list of IP addresses for name lookup via TCP.
+The client connects to each IP (and optional ":port") listed as a name server.
+Upon connection, the server will send the byte order and validation request messages.
+After the server and client complete this exchange, the client may send CMD_SEARCH.
+If the channel is known, the server will reply with CMD_SEARCH_RESPONSE via the same
+TCP connection.
+
 ### CMD_SEARCH_RESPONSE (0x04)
 
 A search response message MUST be sent as the response to a specific
@@ -377,7 +385,7 @@ search request (0x03) message.
 |  searchSequenceID | Search sequence ID, same as specified in search request.                          |
 |             found | Flag indicating whether response contains IDs of found or not found channels.     |
 | serverAddressIPv6 | Server address (e.g. in case of IP transport IP or IPv6 encoded IPv4 address).    |
-|        serverPort | Server port (e.g. in case of IP trasnport socket port where server is listening). |
+|        serverPort | Server port (e.g. in case of IP transport socket port where server is listening). |
 |          protocol | Protocol name, "tcp" for standard pvAccess TCP/IP communication.                  |
 | searchInstanceIDs | IDs, associated with names in the request, relevant to this response.             |
 
@@ -388,6 +396,15 @@ the given exchange protocol; if not, the search response is ignored.
 
 The count for the number of searchInstanceIDs elements is always sent as an unsigned 16 bit integer,
 not using the default size encoding.
+
+If the serverAddressIPv6 is non-zero, it specifies the TCP connection information
+that the client should use for further communication, i.e., to create a channel
+and perform get/put/.. operations.
+If the address is all zero, and the exchange is via UDP,
+the client should use the address from which the UDP reply was received as the server address. 
+If the address is all zero, and the exchange is via TCP,
+the client should use that same TCP connection for further communication.
+
 
 ### CMD_AUTHNZ (0x05)
 
