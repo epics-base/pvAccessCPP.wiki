@@ -34,7 +34,7 @@
     2.  [Acknowledge Total Bytes Received
         (0x01)](#protocolMessages:controlMessages:ackMark)
     3.  [Set byte order
-        (0x02)](#protocolMessages:controlMessages:endianess)
+        (0x02)](#set-byte-order-0x02)
     4.  [Echo request
         (0x03)](#protocolMessages:controlMessages:echoRequest)
     5.  [Echo response
@@ -1331,16 +1331,19 @@ described above.
 
 The 7-th bit of a header flags field indicates the server's selected
 byte order for the connection on which this message was received. Client
-MUST encode all the messages sent via this connection using this byte
+MUST encode all the messages sent to the server via this connection using this byte
 order.  
-The client's decoding byte order depends on the payload size field value
-as
+The client's decoding byte order for messages received from the server depends on the payload size field value as
 follows:
 
 | Payload Size Field Value | Meaning                                                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | 0x00000000               | Client MUST decode all the messages received via this connection using server's selected byte order.            |
 | 0xFFFFFFFF               | Client MUST decode all the messages sent received this connection as indicated by each message byte order flag. |
+
+Note: Existing implementations have been found to ignore the "payload size".
+They decode each received message based on the byte order bit in the message header flags field,
+i.e., they always behave as per "payload size" = 0xFFFFFFFF.
 
 Client Decoding
 
