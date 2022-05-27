@@ -145,7 +145,7 @@ transport as that on which the request was received.
 ### CMD_BEACON (0x00)
 
 Servers MUST broadcast or multicast beacons over UDP.
-Beacons are be used to announce the appearance and continued presense of servers.
+Beacons are be used to announce the appearance and continued presence of servers.
 Clients may use Beacons to detect when new servers appear,
 and may use this information to more quickly retry unanswered CMD_SEARCH messages.
 
@@ -199,6 +199,10 @@ several beacons to notify that it is alive (e.g. 15 beacons with 1Hz
 period). After a longer period it MAY stop sending them, however it is
 recommended that it SHOULD continue merely with a low rate (e.g. one
 beacon per minute) to report serverStatus.
+
+Existing PVA server implementations send one beacon every 15 seconds
+for the first 5 minutes after startup. After running for 5 minutes, they
+lower the beacon period to once every 180 seconds (3 minutes). 
 
 Beacons SHOULD not be used to report connection-valid status.
 
