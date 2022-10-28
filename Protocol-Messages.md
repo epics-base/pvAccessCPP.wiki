@@ -455,7 +455,7 @@ Each channel instance MUST be bound only to one connection.
         int clientChannelID;
         int serverChannelID;
         Status status;		
-        [if status.type == OK | WARNING] short accessRights;
+        // [if status.type == OK | WARNING] short accessRights; // never used
     };
 
 |          Member | Description                                                                        |
