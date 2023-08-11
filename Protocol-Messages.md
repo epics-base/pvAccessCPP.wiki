@@ -240,11 +240,10 @@ messages are defined as follows:
 
 
 In the connectionValidationRequest, the server lists the support authentication methods.
-Currently supported are "anonymous" and "ca".
+Currently supported are "anonymous", "ca", "x509".
 In the connectionValidationResponse, the client selects one of these.
-For "anonymous", no further detail is required.
+For "anonymous" or "x509", no further detail is required and the `FieldDesc` is 0xFF for the 'null' type code with no `PVField`.
 For "ca", a structure with string elements "user" and "host" needs to follow.
-
 
 |                             Member | Description                                                                |
 | ---------------------------------: | -------------------------------------------------------------------------- |
