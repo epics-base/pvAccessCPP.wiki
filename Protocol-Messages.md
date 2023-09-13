@@ -344,11 +344,14 @@ struct searchRequest {
 | ---------------: | --------------------------------------------------------------------------------------- |
 | searchSequenceID | Search sequence ID (counter w/ rollover), can be used by congestion control algorithms. |
 |    replyRequired | 0x01 to force server to respond even if it does not host channel(s), 0x00 otherwise.    |
-|         protocol | A set of allowed protocols to respond. Unrestricted if array is empty.                  |
+|         protocol | A set of allowed protocols to respond ("tcp", "tls"). Unrestricted if array is empty.   |
 | searchInstanceID | ID to be used to associate response with the following channel name.                    |
 |      channelName | Non-empty channel name, maximum length of 500 characters.                               |
 
 Search request message members.
+
+The protocol "tcp" indicates that the client would like to then continue the data communication via a plain TCP connection.
+"tls" indicates that the client can also support an SSL/TLS TCP connection.
 
 Note that the element count for protocol uses the normal size encoding, i.e. unsigned 8-bit integer 1 for one
 supported protocol.
@@ -389,7 +392,7 @@ search request (0x03) message.
 |             found | Flag indicating whether response contains IDs of found or not found channels.     |
 | serverAddressIPv6 | Server address (e.g. in case of IP transport IP or IPv6 encoded IPv4 address).    |
 |        serverPort | Server port (e.g. in case of IP transport socket port where server is listening). |
-|          protocol | Protocol name, "tcp" for standard pvAccess TCP/IP communication.                  |
+|          protocol | Protocol name, "tcp" for standard pvAccess TCP/IP communication, "tls" for secure TCP |
 | searchInstanceIDs | IDs, associated with names in the request, relevant to this response.             |
 
 Search response message members.
